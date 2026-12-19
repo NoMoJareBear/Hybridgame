@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #02030a;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.menu-bg {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(0, 120, 255, 0.18), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 30, 100, 0.15), transparent 55%),
+    linear-gradient(rgba(0, 229, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    #03050a;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.glitch-text::before {
+  color: #ff2a6d;
+  transform: translate(3px, 0);
+  mix-blend-mode: screen;
+  animation: glitch-a 2.6s infinite steps(1);
+}
+.glitch-text::after {
+  color: #00e5ff;
+  transform: translate(-3px, 0);
+  mix-blend-mode: screen;
+  animation: glitch-b 2.1s infinite steps(1);
+}
+
+@keyframes glitch-a {
+  0%, 100% { clip-path: inset(0 0 85% 0); transform: translate(3px, 0); }
+  10% { clip-path: inset(30% 0 40% 0); transform: translate(-5px, 0); }
+  20% { clip-path: inset(70% 0 5% 0); transform: translate(6px, 0); }
+  30% { clip-path: inset(10% 0 70% 0); transform: translate(2px, 0); }
+  40% { clip-path: inset(0 0 100% 0); }
+  60% { clip-path: inset(50% 0 30% 0); transform: translate(-6px, 0); }
+  80% { clip-path: inset(85% 0 0 0); transform: translate(4px, 0); }
+}
+@keyframes glitch-b {
+  0%, 100% { clip-path: inset(80% 0 0 0); transform: translate(-3px, 0); }
+  15% { clip-path: inset(5% 0 75% 0); transform: translate(5px, 0); }
+  35% { clip-path: inset(40% 0 40% 0); transform: translate(-6px, 0); }
+  55% { clip-path: inset(0 0 100% 0); }
+  70% { clip-path: inset(60% 0 15% 0); transform: translate(6px, 0); }
+  90% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 0); }
+}
